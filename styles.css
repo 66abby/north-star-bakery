@@ -1,0 +1,158 @@
+/* North Star Bakery - visual design system
+   Colors: flour cream #FFF8EA, espresso #35271E, oat #E6CEB0, berry #78352F
+   Fonts: Georgia (headings), Arial (body) */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: #FFF8EA;
+  color: #35271E;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+/* Skip link: visible when focused */
+a[href="#main"] {
+  display: inline-block;
+  margin: 0.5rem 1rem;
+  color: #78352F;
+}
+
+header {
+  padding: 1rem;
+  border-bottom: 3px solid #E6CEB0;
+}
+
+header p {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0 0 0.5rem;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+a { color: #78352F; }
+
+nav a {
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a[aria-current="page"] { text-decoration: underline; }
+
+main {
+  max-width: 65ch;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+
+h1 { font-size: 2rem; }
+
+img, picture { max-width: 100%; height: auto; }
+
+section { margin-bottom: 2rem; }
+
+/* Weekly feature (second section on the home page) */
+main section:nth-of-type(2) {
+  background-color: #E6CEB0;
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+
+main section:nth-of-type(2) h2 {
+  font-style: italic;
+  font-size: 1.75rem;
+}
+
+figure { margin: 1rem 0; }
+
+figcaption { font-style: italic; margin-top: 0.5rem; }
+
+/* Form */
+fieldset {
+  border: 2px solid #E6CEB0;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+legend {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: bold;
+  padding: 0 0.5rem;
+}
+
+label { font-weight: bold; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.25rem;
+  border: 1px solid #35271E;
+  border-radius: 0.25rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button[type="submit"] {
+  background-color: #78352F;
+  color: #FFF8EA;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+footer {
+  padding: 1rem;
+  border-top: 3px solid #E6CEB0;
+  text-align: center;
+}
+
+/* Larger screens: side-by-side layout at the same 48em breakpoint
+   as the picture element source */
+@media (min-width: 48em) {
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  header p { margin: 0; }
+
+  nav ul {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  main { max-width: 70rem; }
+
+  /* Home page feature: copy beside the wide photograph */
+  main section:nth-of-type(2) {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  /* Contact page: hours beside the form */
+  body main:has(form) {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  body main:has(form) > h1 { flex-basis: 100%; }
+
+  body main:has(form) { flex-wrap: wrap; }
+}
